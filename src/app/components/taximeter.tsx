@@ -5,6 +5,18 @@ import { TaximeterProps as Props } from "./taximeter.types";
 import { startMeter, stopMeter } from "../utils/taximeter.utils";
 import { getCurrentFare } from "../utils/taximeter.utils";
 
+const buttonStyle = {
+  padding: "8px",
+  marginRight: "8px",
+  borderRadius: "8px",
+};
+
+const pStyle = {
+  fontSize: "24px",
+  fontWeight: "bold",
+  marginBottom: "16px",
+};
+
 const Taximeter = (props: Props) => {
   const { className } = props;
   const [fare, setFare] = useState("$0.00");
@@ -49,14 +61,18 @@ const Taximeter = (props: Props) => {
 
   return (
     <div className={className}>
-      <div id="cost">{fare}</div>
-      <button onClick={handleStart} disabled={isRunning}>
+      <p id="cost" style={{ ...pStyle, textAlign: "center" }}>
+        {fare}
+      </p>
+      <button style={buttonStyle} onClick={handleStart} disabled={isRunning}>
         Start
       </button>
-      <button onClick={handleStop} disabled={!isRunning}>
+      <button style={buttonStyle} onClick={handleStop} disabled={!isRunning}>
         Stop
       </button>
-      <button onClick={handleReset}>Reset</button>
+      <button style={buttonStyle} onClick={handleReset}>
+        Reset
+      </button>
     </div>
   );
 };
