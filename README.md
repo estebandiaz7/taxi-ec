@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Taxi Meter Ecuador
 
-## Getting Started
+A Next.js app that estimates a fare from the device GPS while a trip is running.
 
-First, run the development server:
+The amounts in this app are sample values. They do not reflect official or typical taxi fares in Ecuador.
+
+## Install
+
+Requires Node.js and Yarn.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+yarn install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Development server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+yarn dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000). The browser must allow location access. GPS works on a device with location hardware; a desktop without it will not accumulate distance.
 
-To learn more about Next.js, take a look at the following resources:
+Production build:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+yarn build
+yarn start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How it works
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Start** calls `startMeter()` in `src/app/utils/taximeter.utils.ts`. That function calls `navigator.geolocation.watchPosition`, which asks the browser for location and keeps receiving updates.
+2. From the second GPS fix onward, distance to the previous fix is calculated with the haversine formula. Movement greater than 3 meters is added to the trip distance.
+3. The amount on screen is `$1.50` plus `$0.80` per kilometer. The page reads that value once per second.
+4. **Stop** clears the GPS watch and leaves the last amount on screen. **Reset** sets the display back to `$0.00`.
